@@ -27,7 +27,7 @@
       '<ul class="cat-facts">' + r.facts.map(function (x) { return '<li>' + tie(x) + '</li>'; }).join('') + '</ul></div><div class="cgrid">' +
       r.items.map(function (it) {
         return '<button type="button" class="ccard2" data-code="' + it.code + '" aria-haspopup="dialog" aria-label="See design ' + it.code + ', ' + esc(it.finish) + ', larger">' +
-          '<span class="sw"><img src="img/catalogue/' + it.code + '.webp" alt="' + esc(r.name) + ' ' + esc(r.type.toLowerCase()) + ', design ' + it.code + ', ' + esc(it.finish) + '" loading="lazy" decoding="async" width="235" height="235"></span>' +
+          '<span class="sw"><img src="img/catalogue/' + it.code + '.webp?v=20261130b" alt="' + esc(r.name) + ' ' + esc(r.type.toLowerCase()) + ', design ' + it.code + ', ' + esc(it.finish) + '" loading="lazy" decoding="async" width="235" height="235"></span>' +
           '<b>' + it.code + '</b><span class="fin">' + esc(it.finish) + '</span><span class="sz">' + sizeHtml(it.size) + '</span></button>';
       }).join('') + '</div></section>';
   }).join('');
@@ -65,7 +65,7 @@
   function show(i) {
     cur = (i + list.length) % list.length;
     var it = list[cur], r = it.range, n = nums(it.size);
-    q('.cv-media img').src = 'img/catalogue/' + it.code + '.webp';
+    q('.cv-media img').src = 'img/catalogue/' + it.code + '.webp?v=20261130b';
     q('.cv-media img').alt = r.name + ' design ' + it.code + ', ' + it.finish;
     q('.cv-type').textContent = r.type;
     q('#cv-title').innerHTML = esc(r.name) + ' <span>' + it.code + '</span>';
