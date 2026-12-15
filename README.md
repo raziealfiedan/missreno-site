@@ -36,7 +36,7 @@ These are marked in the code with a comment or a bracket and must not go live un
 | Projects delivered | Homepage hero stats | 150+ (live site shows both 150+ and 50+) |
 | Showroom products | Homepage hero stats | 60+ |
 | Quote turnaround | Hero stats, FAQ | 24 hours |
-| Reply time | Homepage, contact, closing block | within 2 hours, Mon to Sat |
+| Quote promise | Homepage, contact, closing block | Free quote within 24 hours |
 | Google rating | Hero stats and reviews badge | 4.8 from 91 reviews (checked on Google Maps 12/11/26). It is NOT in the search data (JSON-LD) on purpose: add `aggregateRating` only once it is checked against Google |
 | Reviews | Homepage reviews | Copied from the live site. Check each against Google |
 | Client and partner logos | Homepage, Styles and Projects pages | Show only companies MissReno has actually supplied, to avoid misrepresentation. Jess to advise which logos stay. Logos are the ones on the current missreno.com. Names were read from the file names or the images: check them. Partner logo 5 (dark badge) and client logo 23 have no name yet |
@@ -60,7 +60,7 @@ The still photo `img/marble-look-feature-wall-wood-slats-kota-kinabalu.webp` sho
 ## Common edits
 
 - **WhatsApp number**: set `whatsapp` in `js/main.js` (form) and the `WA` line in the page files. Search for `60128350133`.
-- **Show prices** ("from RM__"): set `showPrices: true` in `js/main.js`, then replace `RM__` in the style cards.
+- **Prices**: none are shown on the site, by MissReno's rule. Quotes are given on WhatsApp.
 - **Save the logos locally (do this once)**: from the site folder run `sh scripts/fetch-logos.sh` (Mac or Linux) or `powershell -ExecutionPolicy Bypass -File scripts\fetch-logos.ps1` (Windows). It saves every client logo into `img/clients/` and every supplier logo into `img/partners/`, so the site no longer depends on the old one.
 - **Client logos**: the logo strip looks for each logo in `img/clients/` first (for example `img/clients/sesb.png`). If the file is not there it loads the same logo from the current missreno.com, and if that fails it shows the name as text. Before the old site is switched off, download the logos from `https://missreno.com/missreno-media/client-logos/` and save them in `img/clients/` with these names: sesb, kis, proton, suria-sabah, hap-seng, ibis-styles, jesselton-group, sinaland, property-hub, pacific, lido, elemen, dragon-palace, karambunai, kudat, himc-clinic, central-building, cffm, konzepte, mtc, jsk (all `.png`). To add or remove a logo, copy or delete one `<li>` in the strip.
 - **Range photos**: each range card on the Styles page has a photo slider. Photos are in `img/ranges/` (for example `flexlam-1.webp`). To add one, save it there and add one more `<img>` and one more `<i></i>` dot in that card.

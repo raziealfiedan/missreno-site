@@ -1,0 +1,128 @@
+{
+  "redirects": [
+    {
+      "source": "/index.php/about-us",
+      "destination": "/showroom.html",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/about-us/:path*",
+      "destination": "/showroom.html",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/contact-us",
+      "destination": "/showroom.html",
+      "permanent": true
+    },
+    {
+      "source": "/index.php/contact-us/:path*",
+      "destination": "/showroom.html",
+      "permanent": true
+    },
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/showroom.html",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/showroom.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/showroom.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/showroom.html",
+      "permanent": true
+    },
+    {
+      "source": "/our-products/flexlam",
+      "destination": "/styles.html",
+      "permanent": true
+    },
+    {
+      "source": "/our-products/:path*",
+      "destination": "/catalogue.html",
+      "permanent": true
+    },
+    {
+      "source": "/our-products",
+      "destination": "/catalogue.html",
+      "permanent": true
+    },
+    {
+      "source": "/products",
+      "destination": "/catalogue.html",
+      "permanent": true
+    },
+    {
+      "source": "/past-projects/:path*",
+      "destination": "/projects.html",
+      "permanent": true
+    },
+    {
+      "source": "/past-projects",
+      "destination": "/projects.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/guides.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/guides.html",
+      "permanent": true
+    },
+    {
+      "source": "/showroom",
+      "destination": "/showroom.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects.html",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/renovation.html",
+      "destination": "/renovation",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/renovation",
+      "destination": "/renovation.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    }
+  ]
+}

@@ -5,8 +5,8 @@
 
   /* ---- Settings (edit here) ---- */
   var CONFIG = {
+    ga4Id: '',                 // paste the MissReno-owned GA4 Measurement ID here (G-XXXXXXXXXX). Left empty, no analytics script loads.
     whatsapp: '60128350133',   // international format, no plus sign
-    showPrices: false,         // set true to reveal the "from RM__" lines on style cards, once MissReno agrees
     open: { days: [1, 2, 3, 4, 5, 6], from: 8.5, to: 17 }   // showroom hours in Kota Kinabalu time (1 = Monday). Public holidays are not handled.
   };
 
@@ -364,8 +364,6 @@
     });
   });
 
-  /* ---- Price lines on style cards (hidden until showPrices is true) ---- */
-  if (CONFIG.showPrices) $$('.price').forEach(function (p) { p.classList.remove('hide'); });
 
   /* ---- FAQ: smooth open and close ---- */
   $$('details').forEach(function (dt) {
@@ -405,6 +403,36 @@
     input.addEventListener('input', set);
     set();
   });
+
+  /* ---- Analytics (GA4, loads only when CONFIG.ga4Id is set) and click events ---- */
+  if (CONFIG.ga4Id) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', CONFIG.ga4Id);
+    var gs = d.createElement('script'); gs.async = true;
+    gs.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CONFIG.ga4Id);
+    d.head.appendChild(gs);
+  }
+  function track(name, page) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name, { page_name: page });
+      if (typeof window.va === 'function') window.va('event', { name: name, data: { page_name: page } });
+    } catch (e) {}
+  }
+
+  /* ---- WhatsApp buttons: one shared pre-filled message with the page name ---- */
+  (function () {
+    var page = (d.title || 'Home').split('|')[0].trim();
+    var msg = 'Hi MissReno, I\u2019d like a quote.\nName:\nArea:\nWhat I\u2019d like to do:\n(Page: ' + page + ')';
+    var href = waLink(msg);
+    $$('a[href*="wa.me"], a[href*="api.whatsapp.com"]').forEach(function (a) {
+      if (!a.hasAttribute('data-wa-keep')) a.setAttribute('href', href);
+      a.addEventListener('click', function () { track('whatsapp_click', page); });
+    });
+    $$('a[href^="tel:"]').forEach(function (a) { a.addEventListener('click', function () { track('phone_click', page); }); });
+    $$('a[href*="google.com/maps"]').forEach(function (a) { a.addEventListener('click', function () { track('directions_click', page); }); });
+  })();
 
   /* ---- Footer year ---- */
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
